@@ -4,6 +4,9 @@
   "description": "'Portfolio website'",
   "main": "index.js",
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "echo \"Error: no test specified\" && exit 1",
     "compile:sass": "sass resources/sass/index.scss:resources/css/index.css resources/sass/about.scss:resources/css/about.css",
     "watch:sass": "sass --watch resources/sass/index.scss:resources/css/index.css resources/sass/about.scss:resources/css/about.css"
@@ -11,6 +14,11 @@
   "author": "'Ben Thompson'",
   "license": "ISC",
   "devDependencies": {
+    "prettier": "^3.8.3",
+    "prettier-plugin-astro": "^0.14.1",
     "sass": "^1.65.1"
+  },
+  "dependencies": {
+    "astro": "^6.3.6"
   }
 }

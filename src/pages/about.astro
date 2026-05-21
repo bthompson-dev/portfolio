@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+---
+import "../styles/about.scss";
+---
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,7 +11,6 @@
       name="description"
       content="Information about Ben Thompson, and what motivates him as a web developer"
     />
-    <link rel="stylesheet" href="./resources/css/about.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="preconnect"
@@ -15,7 +18,7 @@
       crossorigin="anonymous"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&display=swap"
       rel="stylesheet"
     />
     <title>Ben Thompson - About Me</title>
@@ -43,8 +46,8 @@
     <nav>
       <div class="link">
         <a href="/index.html"
-          ><img src="./resources/img/arrow-back.svg" alt="Back"
-        /></a>
+          ><img src="./resources/img/arrow-back.svg" alt="Back" /></a
+        >
         <a href="/index.html" class="link__text">Home</a>
       </div>
     </nav>
@@ -163,7 +166,8 @@
       </div>
       <p>&copy; Ben Thompson <span id="year"></span></p>
       <script>
-        document.getElementById("year").innerHTML = new Date().getFullYear();
+        const el = document.getElementById("year");
+        if (el) el.innerHTML = String(new Date().getFullYear());
       </script>
     </footer>
   </body>

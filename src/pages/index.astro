@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+---
+import "../styles/index.scss";
+---
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,7 +11,6 @@
       name="description"
       content="Web development portfolio for Ben Thompson, full stack developer based in London"
     />
-    <link rel="stylesheet" href="./resources/css/index-v2.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="preconnect"
@@ -15,10 +18,12 @@
       crossorigin="anonymous"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&display=swap"
       rel="stylesheet"
     />
-    <script src="./index.js" defer></script>
+    <script>
+      import "../index";
+    </script>
     <title>Ben Thompson - Full Stack Developer</title>
     <link
       rel="apple-touch-icon"
@@ -50,13 +55,15 @@
       <div class="hero">
         <h1 class="hero__name">
           <span class="hero__name--word">
-            <span style="--i: 0">B</span><span style="--i: 1">e</span
-            ><span style="--i: 2">n</span>
+            <span style="--i: 0">B</span><span style="--i: 1">e</span><span
+              style="--i: 2">n</span
+            >
           </span>
           <span class="hero__name--word">
-            <span style="--i: 3">T</span><span style="--i: 4">h</span
-            ><span style="--i: 5">o</span><span style="--i: 6">m</span
-            ><span style="--i: 7">p</span><span style="--i: 8">s</span
+            <span style="--i: 3">T</span><span style="--i: 4">h</span><span
+              style="--i: 5">o</span
+            ><span style="--i: 6">m</span><span style="--i: 7">p</span><span
+              style="--i: 8">s</span
             ><span style="--i: 9">o</span><span style="--i: 10">n</span>
           </span>
         </h1>
@@ -79,7 +86,7 @@
           class="project__image video_replace"
         />
         <video class="project__video" controls>
-          <source src="/resources/video/sapphic_bison_dashboard.mp4">
+          <source src="/resources/video/sapphic_bison_dashboard.mp4" />
         </video>
         <h2 class="project__title">Sapphic Bison Internal Platform</h2>
         <p class="project__description">
@@ -159,7 +166,7 @@
               />
               PostgreSQL
             </div>
-            
+
             <div class="technology">
               <img
                 src="./resources/img/logos/prisma_logo.svg"
@@ -177,7 +184,6 @@
               />
               Auth.js
             </div>
-
           </div>
         </div>
       </div>
@@ -438,7 +444,8 @@
       </div>
       <p class="copyright">&copy; Ben Thompson <span id="year"></span></p>
       <script>
-        document.getElementById("year").innerHTML = new Date().getFullYear();
+        const el = document.getElementById("year");
+        if (el) el.innerHTML = String(new Date().getFullYear());
       </script>
     </footer>
   </body>
