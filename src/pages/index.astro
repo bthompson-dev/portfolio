@@ -1,452 +1,393 @@
 ---
+import Layout from "../layouts/Layout.astro";
 import "../styles/index.scss";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Web development portfolio for Ben Thompson, full stack developer based in London"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin="anonymous"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      import "../index";
-    </script>
-    <title>Ben Thompson - Full Stack Developer</title>
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/resources/favicon/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/resources/favicon/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="/resources/favicon/favicon-16x16.png"
-    />
-    <link rel="manifest" href="/resources/favicon/site.webmanifest" />
-  </head>
+<Layout
+  title="Ben Thompson - Full Stack Developer"
+  description="Web development portfolio for Ben Thompson, full stack developer based in London"
+>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="/about.html">About</a>
+  </nav>
 
-  <body>
-    <nav>
-      <a href="#projects">Projects</a>
-      <a href="/about.html">About</a>
-    </nav>
+  <header>
+    <div class="hero">
+      <h1 class="hero__name">
+        <span class="hero__name--word">
+          <span style="--i: 0">B</span><span style="--i: 1">e</span><span
+            style="--i: 2">n</span
+          >
+        </span>
+        <span class="hero__name--word">
+          <span style="--i: 3">T</span><span style="--i: 4">h</span><span
+            style="--i: 5">o</span
+          ><span style="--i: 6">m</span><span style="--i: 7">p</span><span
+            style="--i: 8">s</span
+          ><span style="--i: 9">o</span><span style="--i: 10">n</span>
+        </span>
+      </h1>
+      <p class="hero__title" style="--i: 11">software developer</p>
+    </div>
+  </header>
 
-    <header>
-      <div class="hero">
-        <h1 class="hero__name">
-          <span class="hero__name--word">
-            <span style="--i: 0">B</span><span style="--i: 1">e</span><span
-              style="--i: 2">n</span
-            >
-          </span>
-          <span class="hero__name--word">
-            <span style="--i: 3">T</span><span style="--i: 4">h</span><span
-              style="--i: 5">o</span
-            ><span style="--i: 6">m</span><span style="--i: 7">p</span><span
-              style="--i: 8">s</span
-            ><span style="--i: 9">o</span><span style="--i: 10">n</span>
-          </span>
-        </h1>
-        <p class="hero__title" style="--i: 11">software developer</p>
-      </div>
-    </header>
-
-    <section class="projects" id="projects">
-      <div class="project">
-        <span class="project__close">&times;</span>
-        <img
-          srcset="
+  <section class="projects" id="projects">
+    <div class="project">
+      <span class="project__close">&times;</span>
+      <img
+        srcset="
             ./resources/img/sapphic-bison-small.webp   350w,
             ./resources/img/sapphic-bison-medium.webp  700w,
             ./resources/img/sapphic-bison-large.webp  1000w
           "
-          sizes="(max-width: 700px) 72.5vw, 550px"
-          src="./resources/img/sapphic-bison-large.png"
-          alt="Sapphic Bison Internal Platform"
-          class="project__image video_replace"
-        />
-        <video class="project__video" controls>
-          <source src="/resources/video/sapphic_bison_dashboard.mp4" />
-        </video>
-        <h2 class="project__title">Sapphic Bison Internal Platform</h2>
-        <p class="project__description">
-          Secure management system to handle blood test orders using Next.js,
-          Prisma & PostgreSQL
-        </p>
+        sizes="(max-width: 700px) 72.5vw, 550px"
+        src="./resources/img/sapphic-bison-large.png"
+        alt="Sapphic Bison Internal Platform"
+        class="project__image video_replace"
+      />
+      <video class="project__video" controls>
+        <source src="/resources/video/sapphic_bison_dashboard.mp4" />
+      </video>
+      <h2 class="project__title">Sapphic Bison Internal Platform</h2>
+      <p class="project__description">
+        Secure management system to handle blood test orders using Next.js,
+        Prisma & PostgreSQL
+      </p>
 
-        <div class="project__full-info">
-          <div class="project__full-info--description">
-            <p>
-              Together with a team of students at UCL, I built an order
-              management platform for Sapphic Bison, a non-profit organisation
-              providing blood tests for trans people across the UK.
-            </p>
-            <p>
-              The platform was designed to provide easy order tracking and
-              management alongside data analytics, internal notifications, and
-              integration with email and lab APIs.
-            </p>
-            <p>
-              For the frontend, I used Next.js and Material UI to create a full
-              operational dashboard that allows staff members to view and change
-              order details, manage profiles and permissions, generate PDF test
-              results, and visualise order trends.
-            </p>
-            <p>
-              On the backend, I used a PostgreSQL database with Prisma for ORM.
-              Secure authentication and authorisation was implemented using
-              Auth.js.
-            </p>
+      <div class="project__full-info">
+        <div class="project__full-info--description">
+          <p>
+            Together with a team of students at UCL, I built an order management
+            platform for Sapphic Bison, a non-profit organisation providing
+            blood tests for trans people across the UK.
+          </p>
+          <p>
+            The platform was designed to provide easy order tracking and
+            management alongside data analytics, internal notifications, and
+            integration with email and lab APIs.
+          </p>
+          <p>
+            For the frontend, I used Next.js and Material UI to create a full
+            operational dashboard that allows staff members to view and change
+            order details, manage profiles and permissions, generate PDF test
+            results, and visualise order trends.
+          </p>
+          <p>
+            On the backend, I used a PostgreSQL database with Prisma for ORM.
+            Secure authentication and authorisation was implemented using
+            Auth.js.
+          </p>
+        </div>
+
+        <div class="project__full-info--tech">
+          Built with:
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/nextjs_logo.svg"
+              alt="Next.js"
+              class="technology__logo"
+            />
+            Next.js
           </div>
 
-          <div class="project__full-info--tech">
-            Built with:
+          <div class="technology">
+            <img
+              src="./resources/img/logos/mui_logo.svg"
+              alt="Material UI"
+              class="technology__logo"
+            />
+            Material UI
+          </div>
 
-            <div class="technology">
-              <img
-                src="./resources/img/logos/nextjs_logo.svg"
-                alt="Next.js"
-                class="technology__logo"
-              />
-              Next.js
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/react_logo.svg"
+              alt="React"
+              class="technology__logo"
+            />
+            React
+          </div>
 
-            <div class="technology">
-              <img
-                src="./resources/img/logos/mui_logo.svg"
-                alt="Material UI"
-                class="technology__logo"
-              />
-              Material UI
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/typescript_logo.svg"
+              alt="Typescript"
+              class="technology__logo"
+            />
+            Typescript
+          </div>
 
-            <div class="technology">
-              <img
-                src="./resources/img/logos/react_logo.svg"
-                alt="React"
-                class="technology__logo"
-              />
-              React
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/postgresql_logo.svg"
+              alt="PostgreSQL"
+              class="technology__logo"
+            />
+            PostgreSQL
+          </div>
 
-            <div class="technology">
-              <img
-                src="./resources/img/logos/typescript_logo.svg"
-                alt="Typescript"
-                class="technology__logo"
-              />
-              Typescript
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/prisma_logo.svg"
+              alt="Prisma"
+              class="technology__logo"
+            />
+            Prisma
+          </div>
 
-            <div class="technology">
-              <img
-                src="./resources/img/logos/postgresql_logo.svg"
-                alt="PostgreSQL"
-                class="technology__logo"
-              />
-              PostgreSQL
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/prisma_logo.svg"
-                alt="Prisma"
-                class="technology__logo"
-              />
-              Prisma
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/nextauth.svg"
-                alt="Auth.js"
-                class="technology__logo"
-              />
-              Auth.js
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/nextauth.svg"
+              alt="Auth.js"
+              class="technology__logo"
+            />
+            Auth.js
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="project">
-        <span class="project__close">&times;</span>
-        <img
-          srcset="
+    <div class="project">
+      <span class="project__close">&times;</span>
+      <img
+        srcset="
             ./resources/img/taoty_screenshot-small.webp   350w,
             ./resources/img/taoty_screenshot-medium.webp  700w,
             ./resources/img/taoty_screenshot-large.webp  1000w
           "
-          sizes="(max-width: 700px) 72.5vw, 550px"
-          src="./resources/img/taoty_screenshot-medium.png"
-          alt="Album of the Year Website"
-          class="project__image"
-        />
-        <h2 class="project__title">Album of the Year Website</h2>
-        <p class="project__description">
-          Fullstack project, built with the MERN stack, which shows users a list
-          of selected albums filtered by year & genre
-        </p>
+        sizes="(max-width: 700px) 72.5vw, 550px"
+        src="./resources/img/taoty_screenshot-medium.png"
+        alt="Album of the Year Website"
+        class="project__image"
+      />
+      <h2 class="project__title">Album of the Year Website</h2>
+      <p class="project__description">
+        Fullstack project, built with the MERN stack, which shows users a list
+        of selected albums filtered by year & genre
+      </p>
 
-        <div class="project__full-info">
-          <div class="project__full-info--description">
-            <p>
-              At the end of every year, I like to put together a list of my
-              favourite albums.
-            </p>
+      <div class="project__full-info">
+        <div class="project__full-info--description">
+          <p>
+            At the end of every year, I like to put together a list of my
+            favourite albums.
+          </p>
 
-            <p>
-              So I had the idea to put this online, as a visual record of all
-              the albums I’d enjoyed over the years. I also wanted it to be
-              possible to filter the albums by year, genre, and if they had been
-              selected as the ‘winner’ of that year.
-            </p>
+          <p>
+            So I had the idea to put this online, as a visual record of all the
+            albums I’d enjoyed over the years. I also wanted it to be possible
+            to filter the albums by year, genre, and if they had been selected
+            as the ‘winner’ of that year.
+          </p>
 
-            <p>
-              It seemed like an ideal opportunity to use React, as I could then
-              dynamically generate the list of albums depending on the filters
-              selected by the user. On the backend, I used an Express router
-              with NodeJS, and connected the site to a MongoDB database stored
-              on MongoDB Atlas.
-            </p>
+          <p>
+            It seemed like an ideal opportunity to use React, as I could then
+            dynamically generate the list of albums depending on the filters
+            selected by the user. On the backend, I used an Express router with
+            NodeJS, and connected the site to a MongoDB database stored on
+            MongoDB Atlas.
+          </p>
 
-            <p>
-              I still have plans to develop the site further, as I think there’s
-              lots of potential extra functionality that could be added!
-            </p>
+          <p>
+            I still have plans to develop the site further, as I think there’s
+            lots of potential extra functionality that could be added!
+          </p>
+        </div>
+
+        <div class="project__full-info--tech">
+          Built with:
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/react_logo.svg"
+              alt="React"
+              class="technology__logo"
+            />
+            React
           </div>
 
-          <div class="project__full-info--tech">
-            Built with:
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/react_logo.svg"
-                alt="React"
-                class="technology__logo"
-              />
-              React
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/node-js_logo.svg"
-                alt="NodeJS"
-                class="technology__logo"
-              />
-              NodeJS
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/expressjs_logo.svg"
-                alt="Express"
-                class="technology__logo"
-              />
-              Express
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/mongoDB_logo.svg"
-                alt="MongoDB"
-                class="technology__logo"
-              />
-              MongoDB
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/html_logo.svg"
-                alt="HTML"
-                class="technology__logo"
-              />
-              HTML
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/css_logo.svg"
-                alt="CSS"
-                class="technology__logo"
-              />
-              CSS
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/sass_logo.svg"
-                alt="SASS"
-                class="technology__logo"
-              />
-              SASS
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/javascript_logo.svg"
-                alt="JavaScript"
-                class="technology__logo"
-              />
-              JavaScript
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/node-js_logo.svg"
+              alt="NodeJS"
+              class="technology__logo"
+            />
+            NodeJS
           </div>
 
-          <div class="project__full-info--links">
-            <div class="project-link">
-              <a href="https://taoty.co.uk/" target="_blank">
-                <img
-                  class="project-link__icon"
-                  src="./resources/img/link-icon.svg"
-                  alt="Link Icon"
-                /><span class="project-link__text">Live website</span>
-              </a>
-            </div>
-            <div class="project-link">
-              <a href="https://github.com/bthompson-dev/taoty/" target="_blank">
-                <img
-                  src="./resources/img/logos/github_logo.svg"
-                  alt="GitHub Icon"
-                  class="project-link__icon"
-                /><span class="project-link__text">Source code</span></a
-              >
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/expressjs_logo.svg"
+              alt="Express"
+              class="technology__logo"
+            />
+            Express
+          </div>
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/mongoDB_logo.svg"
+              alt="MongoDB"
+              class="technology__logo"
+            />
+            MongoDB
+          </div>
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/html_logo.svg"
+              alt="HTML"
+              class="technology__logo"
+            />
+            HTML
+          </div>
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/css_logo.svg"
+              alt="CSS"
+              class="technology__logo"
+            />
+            CSS
+          </div>
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/sass_logo.svg"
+              alt="SASS"
+              class="technology__logo"
+            />
+            SASS
+          </div>
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/javascript_logo.svg"
+              alt="JavaScript"
+              class="technology__logo"
+            />
+            JavaScript
+          </div>
+        </div>
+
+        <div class="project__full-info--links">
+          <div class="project-link">
+            <a href="https://taoty.co.uk/" target="_blank">
+              <img
+                class="project-link__icon"
+                src="./resources/img/link-icon.svg"
+                alt="Link Icon"
+              /><span class="project-link__text">Live website</span>
+            </a>
+          </div>
+          <div class="project-link">
+            <a href="https://github.com/bthompson-dev/taoty/" target="_blank">
+              <img
+                src="./resources/img/logos/github_logo.svg"
+                alt="GitHub Icon"
+                class="project-link__icon"
+              /><span class="project-link__text">Source code</span></a
+            >
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="project">
-        <span class="project__close">&times;</span>
-        <img
-          srcset="
+    <div class="project">
+      <span class="project__close">&times;</span>
+      <img
+        srcset="
             ./resources/img/benthompsontutoring_screenshot-small.webp   350w,
             ./resources/img/benthompsontutoring_screenshot-medium.webp  700w,
             ./resources/img/benthompsontutoring_screenshot-large.webp  1000w
           "
-          sizes="(max-width: 700px) 72.5vw, 550px"
-          src="./resources/img/benthompsontutoring_screenshot-medium.png"
-          alt="Tutoring Website"
-          class="project__image"
-        />
-        <h2 class="project__title">Tutoring Website</h2>
-        <p class="project__description">
-          Personal website to advertise tutoring business, created with HTML,
-          CSS & JavaScript
-        </p>
+        sizes="(max-width: 700px) 72.5vw, 550px"
+        src="./resources/img/benthompsontutoring_screenshot-medium.png"
+        alt="Tutoring Website"
+        class="project__image"
+      />
+      <h2 class="project__title">Tutoring Website</h2>
+      <p class="project__description">
+        Personal website to advertise tutoring business, created with HTML, CSS
+        & JavaScript
+      </p>
 
-        <div class="project__full-info">
-          <div class="project__full-info--description">
-            <p>
-              My first website, made to advertise my business as a tutor of
-              English and Maths.
-            </p>
-            <p>
-              This was one of the inspirations in teaching myself to code, as I
-              knew a personal website would be beneficial. I decided to make it
-              from scratch with HTML, CSS & JavaScript, and learnt a lot along
-              the way!
-            </p>
-            <p>Fully responsive for mobile layouts and optimized for SEO.</p>
+      <div class="project__full-info">
+        <div class="project__full-info--description">
+          <p>
+            My first website, made to advertise my business as a tutor of
+            English and Maths.
+          </p>
+          <p>
+            This was one of the inspirations in teaching myself to code, as I
+            knew a personal website would be beneficial. I decided to make it
+            from scratch with HTML, CSS & JavaScript, and learnt a lot along the
+            way!
+          </p>
+          <p>Fully responsive for mobile layouts and optimized for SEO.</p>
+        </div>
+
+        <div class="project__full-info--tech">
+          Built with:
+
+          <div class="technology">
+            <img
+              src="./resources/img/logos/html_logo.svg"
+              alt="HTML"
+              class="technology__logo"
+            />
+            HTML
           </div>
 
-          <div class="project__full-info--tech">
-            Built with:
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/html_logo.svg"
-                alt="HTML"
-                class="technology__logo"
-              />
-              HTML
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/css_logo.svg"
-                alt="CSS"
-                class="technology__logo"
-              />
-              CSS
-            </div>
-
-            <div class="technology">
-              <img
-                src="./resources/img/logos/javascript_logo.svg"
-                alt="JavaScript"
-                class="technology__logo"
-              />
-              JavaScript
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/css_logo.svg"
+              alt="CSS"
+              class="technology__logo"
+            />
+            CSS
           </div>
 
-          <div class="project__full-info--links">
-            <div class="project-link">
-              <a href="https://benthompsontutoring.co.uk" target="_blank">
-                <img
-                  class="project-link__icon"
-                  src="./resources/img/link-icon.svg"
-                  alt="Link Icon"
-                /><span class="project-link__text">Live website</span>
-              </a>
-            </div>
-            <div class="project-link">
-              <a
-                href="https://github.com/bthompson-dev/benthompsontutoring-public"
-                target="_blank"
-              >
-                <img
-                  src="./resources/img/logos/github_logo.svg"
-                  alt="GitHub Icon"
-                  class="project-link__icon"
-                /><span class="project-link__text">Source code</span></a
-              >
-            </div>
+          <div class="technology">
+            <img
+              src="./resources/img/logos/javascript_logo.svg"
+              alt="JavaScript"
+              class="technology__logo"
+            />
+            JavaScript
+          </div>
+        </div>
+
+        <div class="project__full-info--links">
+          <div class="project-link">
+            <a href="https://benthompsontutoring.co.uk" target="_blank">
+              <img
+                class="project-link__icon"
+                src="./resources/img/link-icon.svg"
+                alt="Link Icon"
+              /><span class="project-link__text">Live website</span>
+            </a>
+          </div>
+          <div class="project-link">
+            <a
+              href="https://github.com/bthompson-dev/benthompsontutoring-public"
+              target="_blank"
+            >
+              <img
+                src="./resources/img/logos/github_logo.svg"
+                alt="GitHub Icon"
+                class="project-link__icon"
+              /><span class="project-link__text">Source code</span></a
+            >
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</Layout>
 
-    <footer>
-      <div class="links">
-        <div class="links__link">
-          <a href="https://github.com/bthompson-dev" target="_blank">
-            GitHub
-          </a>
-        </div>
-        <div class="links__link">
-          <a href="https://www.linkedin.com/in/bthompson-dev" target="_blank">
-            LinkedIn
-          </a>
-        </div>
-        <div class="links__link">
-          <a href="./resources/CV - Ben Thompson.pdf" target="_blank"> CV </a>
-        </div>
-      </div>
-      <p class="copyright">&copy; Ben Thompson <span id="year"></span></p>
-      <script>
-        const el = document.getElementById("year");
-        if (el) el.innerHTML = String(new Date().getFullYear());
-      </script>
-    </footer>
-  </body>
-</html>
+<script>
+  import '../index';
+</script>

@@ -1,0 +1,67 @@
+---
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/resources/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/resources/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/resources/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/resources/favicon/site.webmanifest" />
+  </head>
+
+  <body>
+    <slot />
+    <footer>
+      <div class="links">
+        <div class="links__link">
+          <a href="https://github.com/bthompson-dev" target="_blank">
+            GitHub
+          </a>
+        </div>
+        <div class="links__link">
+          <a href="https://www.linkedin.com/in/bthompson-dev" target="_blank">
+            LinkedIn
+          </a>
+        </div>
+        <div class="links__link">
+          <a href="./resources/CV - Ben Thompson.pdf" target="_blank"> CV </a>
+        </div>
+      </div>
+      <p class="copyright">&copy; Ben Thompson <span id="year"></span></p>
+      <script>
+        const el = document.getElementById("year");
+        if (el) el.innerHTML = String(new Date().getFullYear());
+      </script>
+    </footer>
+  </body>
+</html>
