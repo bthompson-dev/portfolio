@@ -1,0 +1,50 @@
+---
+const { title, shortDescription, image, video, fullDescription, tech, links } = Astro.props;
+---
+
+<div class="project">
+  <span class="project__close">&times;</span>
+  <img
+    srcset={`${image.small} 350w, ${image.medium} 700w, ${image.large} 1000w`}
+    sizes="(max-width: 700px) 72.5vw, 550px"
+    src={image.fallback}
+    alt={image.alt}
+    class={image.className ?? "project__image"}
+  />
+  {video && (
+    <video class="project__video" controls>
+      <source src={video} />
+    </video>
+  )}
+  <h2 class="project__title">{title}</h2>
+  <p class="project__description">{shortDescription}</p>
+
+  <div class="project__full-info">
+    <div class="project__full-info--description">
+      {fullDescription.map((para) => <p>{para}</p>)}
+    </div>
+
+    <div class="project__full-info--tech">
+      Built with:
+      {tech.map((item) => (
+        <div class="technology">
+          <img src={item.logo} alt={item.name} class="technology__logo" />
+          {item.name}
+        </div>
+      ))}
+    </div>
+
+    {links.length > 0 && (
+      <div class="project__full-info--links">
+        {links.map((link) => (
+          <div class="project-link">
+            <a href={link.url} target="_blank">
+              <img class="project-link__icon" src={link.icon} alt="Link Icon" />
+              <span class="project-link__text">{link.text}</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</div>
