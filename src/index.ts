@@ -1,14 +1,14 @@
 // Project manipulation
 
-const projects = document.getElementsByClassName("project");
+const projects = document.querySelectorAll<HTMLElement>(".project");
 
 Array.from(projects).forEach((project) => {
-  const image = project.children[1];
+  const image = project.querySelector<HTMLElement>("img");
   const closeBtn = project.querySelector(".project__close");
 
   // Function to move images on hover
 
-  const handleMove = (event) => {
+  const handleMove = (event: MouseEvent) => {
     let dimensions = project.getBoundingClientRect();
 
     const height = dimensions.height;
@@ -26,8 +26,10 @@ Array.from(projects).forEach((project) => {
     const xRotation = 2 * ((localX - height / 2) / height);
     const yRotation = 2 * ((localY - width / 2) / width);
 
-    image.style.setProperty("--mouse-x", String(xRotation));
-    image.style.setProperty("--mouse-y", String(yRotation));
+    if (image !== null) {
+      image.style.setProperty("--mouse-x", String(xRotation));
+      image.style.setProperty("--mouse-y", String(yRotation));
+    }
   };
 
   project.addEventListener("mousemove", handleMove);
@@ -43,8 +45,10 @@ Array.from(projects).forEach((project) => {
   });
 
   // Close button click: deselect this project
-  closeBtn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    project.classList.remove("selected");
-  });
+  if (closeBtn !== null) {
+    closeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      project.classList.remove("selected");
+    });
+  }
 });

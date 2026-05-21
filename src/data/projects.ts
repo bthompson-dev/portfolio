@@ -1,4 +1,34 @@
-export const projects = [
+interface ProjectImage {
+  small: string;
+  medium: string;
+  large: string;
+  fallback: string;
+  alt: string;
+  className?: string;
+}
+
+interface TechItem {
+  name: string;
+  logo: string;
+}
+
+interface ProjectLink {
+  text: string;
+  url: string;
+  icon: string;
+}
+
+export interface Project {
+  title: string;
+  shortDescription: string;
+  image: ProjectImage;
+  video: string | null;
+  fullDescription: string[];
+  tech: TechItem[];
+  links: ProjectLink[];
+}
+
+export const projects: Project[] = [
   {
     title: "Sapphic Bison Internal Platform",
     shortDescription:
