@@ -1,4 +1,6 @@
-interface ProjectImage {
+import libreOfficeImg from "../assets/LibreOfficeAI.png";
+
+interface LegacyProjectImage {
   small: string;
   medium: string;
   large: string;
@@ -6,6 +8,14 @@ interface ProjectImage {
   alt: string;
   className?: string;
 }
+
+interface OptimisedProjectImage {
+  src: ImageMetadata;
+  alt: string;
+  className?: string;
+}
+
+export type ProjectImage = LegacyProjectImage | OptimisedProjectImage;
 
 interface TechItem {
   name: string;
@@ -28,7 +38,60 @@ export interface Project {
   links: ProjectLink[];
 }
 
+export const isOptimisedImage = (
+  img: ProjectImage,
+): img is OptimisedProjectImage => "src" in img && typeof img.src !== "string";
+
 export const projects: Project[] = [
+  {
+    title: "AI Assistant for LibreOffice",
+    shortDescription:
+      "Windows app integrating local AI with LibreOffice Writer and Impress, allowing you to create and edit documents and presentations using a chat interface.",
+    image: {
+      src: libreOfficeImg,
+      alt: "LibreOffice AI",
+      className: "project__image video_replace",
+    },
+    video: "/resources/video/LibreOfficeAI_demo.mp4",
+    fullDescription: [
+      "For my dissertation project, I worked on an application integrating local AI with the open-source software LibreOffice. The aim was to make it possible to bring AI capabilities to LibreOffice without requiring an expensive subscription.",
+      "I built the application for Windows using C# and the WinUI3 GUI framework."
+    ],
+    tech: [
+      {
+        name: "C#",
+        logo: "/resources/img/logos/csharp_logo.svg",
+      },
+      {
+        name: "WinUI3",
+        logo: "/resources/img/logos/winui3_logo.svg",
+      },
+      { name: "Ollama", logo: "/resources/img/logos/ollama_logo.svg" },
+      {
+        name: "MCP",
+        logo: "/resources/img/logos/mcp_logo.svg",
+      },
+      {
+        name: "Python",
+        logo: "/resources/img/logos/python_logo.svg",
+      },
+      {
+        name: "Qwen 3",
+        logo: "/resources/img/logos/qwen_logo.svg",
+      },
+      {
+        name: "Pytest",
+        logo: "/resources/img/logos/pytest_logo.svg"
+      }
+    ],
+    links: [
+      {
+        text: "Source code",
+        url: "https://github.com/bthompson-dev/LibreOfficeAI",
+        icon: "/resources/img/logos/github_logo.svg",
+      },
+    ],
+  },
   {
     title: "Sapphic Bison Internal Platform",
     shortDescription:
