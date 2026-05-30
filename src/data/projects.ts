@@ -55,7 +55,12 @@ export const projects: Project[] = [
     video: "/resources/video/LibreOfficeAI_demo.mp4",
     fullDescription: [
       "For my dissertation project, I worked on an application integrating local AI with the open-source software LibreOffice. The aim was to make it possible to bring AI capabilities to LibreOffice without requiring an expensive subscription.",
-      "I built the application for Windows using C# and the WinUI3 GUI framework."
+      "I built the application for Windows using C# and the WinUI3 GUI framework.",
+      "To interface with LibreOffice, I used an MCP Server connected to LibreOffice's built-in UNO API. The MCP server exposed a set of tools which could perform actions in Writer and Impress.",
+      "Inside my application, I ran a local AI model (Qwen 3), using Ollama. By connecting to the MCP Server, the AI could respond to requests by performing actions in LibreOffice.",
+      "For example, if you ask it to create a presentation on a topic, it would generate an Impress presentation, apply a template, and add some initial slides with headers and bullet-points.",
+      "This project taught me a huge amount, especially about the architecture of AI applications, and how to optimise local AI performance.",
+      "If you're curious about the project, you can find more details (and the code) in the Github repo below."
     ],
     tech: [
       {
